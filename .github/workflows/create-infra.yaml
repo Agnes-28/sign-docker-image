@@ -1,0 +1,63 @@
+name: Deploy Infrastructure
+
+on:
+  #push:
+    #branches: [main]
+  workflow_dispatch: 
+
+permissions:
+  id-token: write 
+  contents: read
+
+env:
+  AWS_REGION: ${{ vars.AWS_REGION }}
+  INFRA_CI_AWS_ROLE_ARN: ${{ secrets.INFRA_CI_AWS_ROLE_ARN }}
+  TF_VAR_aws_region: ${{ vars.AWS_REGION }}
+  TF_VAR_project_name: devops-lab
+  TF_VAR_public_key_path: /tmp/ec2_key.pub
+  TF_VAR_ssh_allowed_cidr: ${{ secrets.SSH_ALLOWED_CIDR }}
+
+jobs:
+  deploy-infra:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Configure SSH public key
+      run: |
+        echo "${{ secrets.EC2_SSH_PUBLIC_KEY }}" > /tmp/ec2_key.pub
+        chmod 600 /tmp/ec2_key.pub
+
+    - name: Configure AWS credentials
+      uses: aws-actions/configure-aws-credentials@v4
+      with:
+        role-to-assume: ${{ secrets.INFRA_CI_AWS_ROLE_ARN }}
+        aws-region: ${{ env.AWS_REGION }}
+
+    - name: Verify AWS identity
+      run: aws sts get-caller-identity
+
+    - name: Setup Terraform
+      uses: hashicorp/setup-terraform@v3
+      with:
+        terraform_version: 1.10.5
+
+    - name: Terraform Format
+      run: terraform fmt -check -recursive
+
+    - name: Terraform Init
+      run: terraform init
+
+    - name: Terraform Validate
+      run: terraform validate
+
+    - name: Terraform Plan
+      run: terraform plan -out=tfplan
+
+    - name: Terraform Apply
+      run: terraform apply -auto-approve tfplan
+
+    - name: Display Terraform Outputs
+      run: terraform output
