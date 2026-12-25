@@ -1,0 +1,62 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: unsigned-nginx
+  namespace: default
+  labels:
+    app: unsigned-nginx
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: unsigned-nginx
+  template:
+    metadata:
+      labels:
+        app: unsigned-nginx
+    spec:
+      containers:
+        - name: nginx
+          image: <AWS_ACCOUNT_ID>.dkr.ecr.eu-west-2.amazonaws.com/image-signing-demo-no-sign-repo:<IMAGE_TAG>
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 80
+              protocol: TCP
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: signed-nginx
+  namespace: default
+spec:
+  type: ClusterIP
+  selector:
+    app: signed-nginx
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      protocol: TCP

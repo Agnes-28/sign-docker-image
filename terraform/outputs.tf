@@ -20,8 +20,8 @@ output "vpc_id" {
 output "ecr_repository_urls" {
   description = "ECR repository URLs"
   value = {
-    app_one = aws_ecr_repository.app_one.repository_url
-    app_two = aws_ecr_repository.app_two.repository_url
+    repo_one = aws_ecr_repository.sign.repository_url
+    repo_two = aws_ecr_repository.no-sign.repository_url
   }
 }
 

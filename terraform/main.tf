@@ -118,7 +118,7 @@ resource "aws_instance" "main" {
 
   iam_instance_profile = aws_iam_instance_profile.ec2.name
 
-  user_data = file("${path.module}/user_data.sh")
+  user_data = file("${path.module}/scripts/user_data.sh")
 
   user_data_replace_on_change = true
 
@@ -141,8 +141,8 @@ resource "aws_instance" "main" {
 }
 
 # ECR repository 1
-resource "aws_ecr_repository" "app_one" {
-  name                 = "${var.project_name}-app-one"
+resource "aws_ecr_repository" "sign" {
+  name                 = "${var.project_name}-sign-repo"
   image_tag_mutability = "MUTABLE"
 
   image_scanning_configuration {
@@ -154,13 +154,13 @@ resource "aws_ecr_repository" "app_one" {
   }
 
   tags = {
-    Name = "${var.project_name}-app-one"
+    Name = "${var.project_name}-sign"
   }
 }
 
 # ECR repository 2
-resource "aws_ecr_repository" "app_two" {
-  name                 = "${var.project_name}-app-two"
+resource "aws_ecr_repository" "no-sign" {
+  name                 = "${var.project_name}-no-sign-repo"
   image_tag_mutability = "MUTABLE"
 
   image_scanning_configuration {
@@ -172,7 +172,7 @@ resource "aws_ecr_repository" "app_two" {
   }
 
   tags = {
-    Name = "${var.project_name}-app-two"
+    Name = "${var.project_name}-no-sign"
   }
 }
 
@@ -222,8 +222,8 @@ resource "aws_iam_role_policy" "ecr_access" {
           "ecr:UploadLayerPart"
         ]
         Resource = [
-          aws_ecr_repository.app_one.arn,
-          aws_ecr_repository.app_two.arn
+          aws_ecr_repository.sign.arn,
+          aws_ecr_repository.no-sign.arn
         ]
       }
     ]

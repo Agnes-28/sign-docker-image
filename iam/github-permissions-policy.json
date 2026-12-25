@@ -19,7 +19,7 @@
         "ecr:UploadLayerPart",
         "ecr:CompleteLayerUpload"
       ],
-      "Resource": "arn:aws:ecr:eu-west-2:123456789012:repository/my-app"
+      "Resource": "arn:aws:ecr:eu-west-2:123456789012:repository/image-signing-demo-sign-repo"
     },
     {
       "Sid": "KMSSignImage",
@@ -29,7 +29,7 @@
         "kms:GetPublicKey",
         "kms:DescribeKey"
       ],
-      "Resource": "arn:aws:kms:eu-west-2:123456789012:key/YOUR_KMS_KEY_ID"
+      "Resource": "arn:aws:kms:eu-west-2:123456789012:key/KMS_KEY_ID"
     }
   ]
 }

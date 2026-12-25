@@ -13,7 +13,7 @@ env:
   AWS_REGION: ${{ vars.AWS_REGION }}
   INFRA_CI_AWS_ROLE_ARN: ${{ secrets.INFRA_CI_AWS_ROLE_ARN }}
   TF_VAR_aws_region: ${{ vars.AWS_REGION }}
-  TF_VAR_project_name: devops-lab
+  TF_VAR_project_name: image-signing-demo
   TF_VAR_public_key_path: /tmp/ec2_key.pub
   TF_VAR_ssh_allowed_cidr: ${{ secrets.SSH_ALLOWED_CIDR }}
 
