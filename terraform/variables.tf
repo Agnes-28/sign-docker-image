@@ -1,4 +1,3 @@
-
 variable "aws_region" {
   description = "AWS deployment region"
   type        = string
@@ -8,7 +7,7 @@ variable "aws_region" {
 variable "project_name" {
   description = "Project name"
   type        = string
-  default     = "devops-lab"
+  default     = "image-signing-demo"
 }
 
 variable "instance_type" {

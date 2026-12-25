@@ -12,7 +12,7 @@
           "token.actions.githubusercontent.com:aud": "sts.amazonaws.com"
         },
         "StringLike": {
-          "token.actions.githubusercontent.com:sub": "repo:GITHUB_USERNAME/YOUR_REPO_NAME:ref:refs/heads/main"
+          "token.actions.githubusercontent.com:sub": "repo:GITHUB_USERNAME@<ID>/REPO_NAME@<ANOTHER_ID>:ref:refs/heads/YOUR_BRANCH_NAME"
         }
       }
     }

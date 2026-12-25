@@ -1,7 +1,7 @@
 terraform {
   backend "s3" {
-    bucket       = "your-terraform-state-bucket"
-    key          = "devops-lab/terraform.tfstate"
+    bucket       = "docker-image-signing-demo-bucket"
+    key          = "image-signing-demo/terraform.tfstate"
     region       = "eu-west-2"
     encrypt      = true
     use_lockfile = true
