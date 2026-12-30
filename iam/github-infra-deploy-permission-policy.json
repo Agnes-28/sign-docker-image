@@ -77,7 +77,7 @@
       "Resource": "*"
     },
     {
-      "Sid": "IAMManagement",
+      "Sid": "ManageEC2Role",
       "Effect": "Allow",
       "Action": [
         "iam:CreateRole",
@@ -88,15 +88,32 @@
         "iam:UntagRole",
         "iam:PutRolePolicy",
         "iam:GetRolePolicy",
-        "iam:DeleteRolePolicy",
+        "iam:DeleteRolePolicy"
+      ],
+      "Resource": "arn:aws:iam::${aws:AccountId}:role/image-signing-demo-ec2-role"
+    },
+    {
+      "Sid": "ManageEC2InstanceProfile",
+      "Effect": "Allow",
+      "Action": [
         "iam:CreateInstanceProfile",
         "iam:DeleteInstanceProfile",
         "iam:GetInstanceProfile",
         "iam:AddRoleToInstanceProfile",
-        "iam:RemoveRoleFromInstanceProfile",
-        "iam:PassRole"
+        "iam:RemoveRoleFromInstanceProfile"
       ],
-      "Resource": "*"
+      "Resource": "arn:aws:iam::${aws:AccountId}:instance-profile/image-signing-demo-instance-profile"
+    },
+    {
+      "Sid": "PassEC2RoleToEC2",
+      "Effect": "Allow",
+      "Action": "iam:PassRole",
+      "Resource": "arn:aws:iam::${aws:AccountId}:role/image-signing-demo-ec2-role",
+      "Condition": {
+        "StringEquals": {
+          "iam:PassedToService": "ec2.amazonaws.com"
+        }
+      }
     },
     {
         "Sid": "TerraformStateAccess",

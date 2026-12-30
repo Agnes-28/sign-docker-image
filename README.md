@@ -41,10 +41,10 @@ kubectl patch serviceaccount default -n default \
 - Try tampering with the signed image and see
 
 // Next to do step by step
-* create iam roles for all 3 CI pipelines manually. Use placeholders in policy if necessary until resources are created
-* Fill in CI secrets/ varialbles if available
+* create iam roles for all 3 CI pipelines manually. Use placeholders in policy e.g KMS-KEY-ID, if necessary until resources are created
+* Fill in CI secrets/ varialbles if available (all available except KMS ARN)
 * Run infra pipeline
-* Fetch ARNs and IDs, update OIDC roles (where necessary)
+* Fetch ARNs and IDs, update OIDC roles (where necessary) and CI vars
 * Run the other 2 CI pipelines
 * SSH into EC2, create 2 clusters, install kyverno in them, and clone Git repo
 * Fetch KMS public key and edit kyverno manifest before applying in both clusters
