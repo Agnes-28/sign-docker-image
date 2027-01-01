@@ -2,23 +2,23 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: unsigned-nginx
+  name: signed-nginx
   namespace: default
   labels:
-    app: unsigned-nginx
+    app: signed-nginx
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: unsigned-nginx
+      app: signed-nginx
   template:
     metadata:
       labels:
-        app: unsigned-nginx
+        app: signed-nginx
     spec:
       containers:
-        - name: unsigned-nginx
-          image: <AWS_ACCOUNT_ID>.dkr.ecr.eu-west-2.amazonaws.com/image-signing-demo-no-sign-repo:<IMAGE_TAG>
+        - name: signed-nginx
+          image: <AWS_ACCOUNT_ID>.dkr.ecr.eu-west-2.amazonaws.com/image-signing-demo-signed-repo:<IMAGE_TAG>
           imagePullPolicy: Always
           ports:
             - name: http
@@ -49,12 +49,12 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: unsigned-nginx
+  name: signed-nginx
   namespace: default
 spec:
   type: ClusterIP
   selector:
-    app: unsigned-nginx
+    app: signed-nginx
   ports:
     - name: http
       port: 80

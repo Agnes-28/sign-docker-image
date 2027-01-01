@@ -67,6 +67,19 @@ curl -fsSLo /usr/local/bin/kind \
 
 chmod +x /usr/local/bin/kind
 
+# Install AWS CLI v2
+curl -fsSL "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" \
+  -o /tmp/awscliv2.zip
+
+unzip -q /tmp/awscliv2.zip -d /tmp
+
+/tmp/aws/install --install-dir /usr/local/aws-cli \
+  --bin-dir /usr/local/bin
+
+rm -rf /tmp/aws /tmp/awscliv2.zip
+
+aws --version
+
 # Record installation completion
 echo "Installation completed successfully" \
   > /var/log/bootstrap-complete.log

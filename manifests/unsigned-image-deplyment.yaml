@@ -17,7 +17,7 @@ spec:
         app: unsigned-nginx
     spec:
       containers:
-        - name: nginx
+        - name: unsigned-nginx
           image: <AWS_ACCOUNT_ID>.dkr.ecr.eu-west-2.amazonaws.com/image-signing-demo-no-sign-repo:<IMAGE_TAG>
           imagePullPolicy: Always
           ports:
@@ -49,12 +49,12 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: signed-nginx
+  name: unsigned-nginx
   namespace: default
 spec:
   type: ClusterIP
   selector:
-    app: signed-nginx
+    app: unsigned-nginx
   ports:
     - name: http
       port: 80
