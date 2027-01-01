@@ -17,7 +17,8 @@ spec:
         resources: ["pods"]
 
   matchImageReferences:
-    - glob: "123456789123.dkr.ecr.eu-west-2.amazonaws.com/image-signing-demo-sign-repo*"
+    - glob: "123456789012.dkr.ecr.eu-west-2.amazonaws.com/image-signing-demo-sign-repo*"
+    - glob: "123456789012.dkr.ecr.eu-west-2.amazonaws.com/image-signing-demo-no-sign-repo*"
 
   credentials:
     secrets:

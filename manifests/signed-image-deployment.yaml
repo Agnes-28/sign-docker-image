@@ -16,6 +16,8 @@ spec:
       labels:
         app: signed-nginx
     spec:
+      imagePullSecrets:
+        - name: ecr-registry-secret
       containers:
         - name: signed-nginx
           image: <AWS_ACCOUNT_ID>.dkr.ecr.eu-west-2.amazonaws.com/image-signing-demo-signed-repo:<IMAGE_TAG>
