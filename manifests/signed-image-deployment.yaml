@@ -20,7 +20,7 @@ spec:
         - name: ecr-registry-secret
       containers:
         - name: signed-nginx
-          image: <AWS_ACCOUNT_ID>.dkr.ecr.eu-west-2.amazonaws.com/image-signing-demo-signed-repo:<IMAGE_TAG>
+          image: <AWS_ACCOUNT_ID>.dkr.ecr.eu-west-2.amazonaws.com/image-signing-demo-sign-repo:<IMAGE_TAG>
           imagePullPolicy: Always
           ports:
             - name: http

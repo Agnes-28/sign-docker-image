@@ -21,18 +21,15 @@ helm repo update
 helm install kyverno kyverno/kyverno -n kyverno --create-namespace
 ```
 - apply the cluster policy
-- apply CronJob manifests and trigger immediately:
+- Run bash script
 
 ```bash
-kubectl create job --from=cronjob/ecr-cred-sync ecr-cred-sync-init -n kyverno
+./sign-docker-image/scripts/refresh-ecr-secret.sh
 ```
-- patch kyverno and default namespace service accounts:
+- patch kyverno service accounts:
 
 ```bash
 kubectl patch serviceaccount kyverno-admission-controller -n kyverno \
-  -p '{"imagePullSecrets": [{"name": "ecr-registry-secret"}]}'
-
-kubectl patch serviceaccount default -n default \
   -p '{"imagePullSecrets": [{"name": "ecr-registry-secret"}]}'
 ```
 - prepare 2 GitHub Actions to push 2 images of the app - one signed and the other unsigned
